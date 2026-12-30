@@ -85,13 +85,13 @@ jobs:
           rel_payload = {
               "tag_name": tag_name,
               "target_commitish": branch,
-              "name": f"AsadWatto Mail Studio Suite V1 Release #{run_no} (v4)",
+              "name": f"AsadWatto Mail Studio Suite V1 Release #{run_no} (v5)",
               "body": (
-                  "### Mail Studio Suite V1.0 Verified Clean Release (v4)\n"
-                  "- **Dedicated Mail Studio APKs**: `Mail_Studio_Client.apk`, `Simple_Mail_Client.apk`, `Mail_Studio_Admin.apk` + `Mail_Client_Personal.apk`\n"
+                  "### Mail Studio Suite V1.0 Verified Clean Release (v5)\n"
+                  "- **Dedicated Mail Studio APKs**: `Mail_Studio_Client.apk`, `Simple_Mail_Client.apk`, `Ruby_Simple_Client.apk`, `Mail_Studio_Admin.apk` + `Mail_Client_Personal.apk`\n"
                   "- **Personal No-Key Android APKs ZIP**: `Personal_All_APKs_V1.zip` & `All_In_One_Suite_APKs_V1.zip`\n"
                   "- **All Windows PC EXEs & Web Apps ZIP**: `Windows_All_EXEs_V1.zip`\n"
-                  "- **Versioned Source Bundle & Workflow Backup**: `MAIL_STUDIO_DEDICATED_V4.zip` & `build_dedicated_mail_studio-v4.yml`"
+                  "- **Versioned Source Bundle & Workflow Backup**: `MAIL_STUDIO_DEDICATED_V5.zip` & `build_dedicated_mail_studio-v5.yml`"
               ),
               "draft": False,
               "prerelease": False,
@@ -159,7 +159,7 @@ jobs:
           os.makedirs(out_main, exist_ok=True)
           os.makedirs(extra_stage, exist_ok=True)
 
-          chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V4.zip"
+          chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V5.zip"
           def extract_best_bundle():
               global chosen_bundle_name
               zips = [z for z in glob.glob("*.zip") if os.path.isfile(z)]
@@ -181,9 +181,9 @@ jobs:
                   bname = os.path.basename(valid[0])
                   # Clean Windows browser "(1)" suffix if present while keeping exact versioned name like SOURCE_BUNDLE_V1-v24.zip!
                   bname_clean = re.sub(r"\s*\(\d+\)(?=\.zip$)", "", bname)
-                  chosen_bundle_name = bname_clean if ("-v" in bname_clean or "V1" in bname_clean) else "MAIL_STUDIO_DEDICATED_V4.zip"
+                  chosen_bundle_name = bname_clean if ("-v" in bname_clean or "V1" in bname_clean) else "MAIL_STUDIO_DEDICATED_V5.zip"
                   if chosen_bundle_name == "SOURCE_BUNDLE_V1.zip":
-                      chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V4.zip"
+                      chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V5.zip"
                   with zipfile.ZipFile(valid[0]) as zf:
                       zf.extractall(work_root)
                   print("Extracted bundle:", valid[0], "-> Release Bundle Name:", chosen_bundle_name)
@@ -315,6 +315,7 @@ jobs:
           main_7_targets = [
               ("android_client_mail_studio", "Mail_Studio_Client.apk"),
               ("android_simple_mail_studio", "Simple_Mail_Client.apk"),
+              ("android_ruby_simple_clean", "Ruby_Simple_Client.apk"),
               ("android_ultra_admin_panel", "Mail_Studio_Admin.apk"),
           ]
 
@@ -352,7 +353,7 @@ jobs:
               shutil.copy2(full_data_zip, versioned_data_zip)
 
           ver_match = re.search(r"(-v[0-9]+)", chosen_bundle_name)
-          ver_suffix = ver_match.group(1) if ver_match else "-v4"
+          ver_suffix = ver_match.group(1) if ver_match else "-v5"
           yml_release_copy = os.path.join(out_main, f"build_mail_studio{ver_suffix}.yml")
           if os.path.exists(".github/workflows/build_mail_studio.yml"):
               shutil.copy2(".github/workflows/build_mail_studio.yml", yml_release_copy)
@@ -489,6 +490,7 @@ jobs:
           targets = [
               ("pc_client_mail_studio", "mail_app.py", ["client_ui.html", "ultra_admin_ui.html"], "Mail_Studio_Client", True),
               ("pc_simple_mail_studio", "mail_app.py", ["client_ui.html", "ultra_admin_ui.html"], "Simple_Mail_Client", True),
+              ("pc_ruby_simple_clean", "mail_app.py", ["client_ui.html", "ultra_admin_ui.html"], "Ruby_Simple_Client", True),
               ("pc_ultra_admin_panel", "ultra_admin_app.py", ["ultra_admin_ui.html"], "Mail_Studio_Admin", True),
               ("pc_personal_mail_studio", "mail_app.py", ["client_ui.html", "ultra_admin_ui.html"], "Mail_Client_Personal", True),
           ]
