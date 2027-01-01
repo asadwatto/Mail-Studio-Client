@@ -81,13 +81,13 @@ jobs:
           rel_payload = {
               "tag_name": tag_name,
               "target_commitish": branch,
-              "name": f"AsadWatto Mail Studio Client Suite V1 Release #{run_no} (v12)",
+              "name": f"AsadWatto Mail Studio Client Suite V1 Release #{run_no} (v13)",
               "body": (
-                  "### Mail Studio Client Suite V1.0 Verified Clean Release (v12)\n"
+                  "### Mail Studio Client Suite V1.0 Verified Clean Release (v13)\n"
                   "- **Dedicated Mail Studio APKs**: `Mail_Studio_Client.apk`, `Simple_Mail_Client.apk`, `Ruby_Simple_Client.apk`, `Mail_Studio_Admin.apk` + `Mail_Client_Personal.apk`\n"
                   "- **Personal No-Key Android APKs ZIP**: `Personal_All_APKs_V1.zip` & `All_In_One_Suite_APKs_V1.zip`\n"
                   "- **All Windows PC EXEs & Web Apps ZIP**: `Windows_All_EXEs_V1.zip`\n"
-                  "- **Versioned Source Bundle & Workflow Backup**: `MAIL_STUDIO_DEDICATED_V12.zip` & `build_dedicated_mail_studio-v12.yml`"
+                  "- **Versioned Source Bundle & Workflow Backup**: `MAIL_STUDIO_DEDICATED_V13.zip` & `build_dedicated_mail_studio-v13.yml`"
               ),
               "draft": False,
               "prerelease": False,
@@ -153,7 +153,7 @@ jobs:
           os.makedirs(out_main, exist_ok=True)
           os.makedirs(extra_stage, exist_ok=True)
 
-          chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V12.zip"
+          chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V13.zip"
           def extract_best_bundle():
               global chosen_bundle_name
               zips = [z for z in glob.glob("*.zip") if os.path.isfile(z)]
@@ -174,9 +174,9 @@ jobs:
               if valid:
                   bname = os.path.basename(valid[0])
                   bname_clean = re.sub(r"\s*\(\d+\)(?=\.zip$)", "", bname)
-                  chosen_bundle_name = bname_clean if ("V" in bname_clean or "-v" in bname_clean) else "MAIL_STUDIO_DEDICATED_V12.zip"
+                  chosen_bundle_name = bname_clean if ("V" in bname_clean or "-v" in bname_clean) else "MAIL_STUDIO_DEDICATED_V13.zip"
                   if chosen_bundle_name == "SOURCE_BUNDLE_V1.zip":
-                      chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V12.zip"
+                      chosen_bundle_name = "MAIL_STUDIO_DEDICATED_V13.zip"
                   with zipfile.ZipFile(valid[0]) as zf:
                       zf.extractall(work_root)
                   print("Extracted bundle:", valid[0], "-> Release Bundle Name:", chosen_bundle_name)
@@ -274,7 +274,7 @@ jobs:
           if os.path.abspath(versioned_data_zip) != os.path.abspath(full_data_zip):
               shutil.copy2(full_data_zip, versioned_data_zip)
 
-          yml_release_copy = os.path.join(out_main, "build_dedicated_mail_studio-v12.yml")
+          yml_release_copy = os.path.join(out_main, "build_dedicated_mail_studio-v13.yml")
           if os.path.exists(".github/workflows/build_mail_studio.yml"):
               shutil.copy2(".github/workflows/build_mail_studio.yml", yml_release_copy)
 
